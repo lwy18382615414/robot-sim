@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "author": "Joe",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled", "top": -110, "left": 130, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "sonar", "top": -140, "left": -160, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn", "top": 120, "left": -160, "attrs": { "color": "green" } },
+    { "type": "wokwi-neopixel-ring", "id": "ring", "top": 130, "left": 180, "attrs": { "pixels": "16" } }
+  ],
+  "connections": [
+    [ "esp:3V3", "oled:VCC", "red", [] ],
+    [ "esp:GND.1", "oled:GND", "black", [] ],
+    [ "esp:D22", "oled:SCL", "yellow", [] ],
+    [ "esp:D21", "oled:SDA", "green", [] ],
+
+    [ "esp:VIN", "sonar:VCC", "red", [] ],
+    [ "esp:GND.2", "sonar:GND", "black", [] ],
+    [ "esp:D5", "sonar:TRIG", "blue", [] ],
+    [ "esp:D18", "sonar:ECHO", "purple", [] ],
+
+    [ "esp:D4", "btn:1.l", "orange", [] ],
+    [ "esp:GND.3", "btn:2.l", "black", [] ],
+
+    [ "esp:3V3", "ring:VCC", "red", [] ],
+    [ "esp:GND.1", "ring:GND", "black", [] ],
+    [ "esp:D15", "ring:DIN", "green", [] ]
+  ]
+}
